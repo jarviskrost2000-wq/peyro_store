@@ -1,0 +1,3 @@
+BUCKET = ""
+BOTO_URL = ""
+SUPABASE_PING_URL = ""

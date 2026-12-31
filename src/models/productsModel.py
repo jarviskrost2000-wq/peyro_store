@@ -1,0 +1,81 @@
+from utils.config import supabase
+
+async def addProduct(blob):
+    try:
+        res = (
+            supabase.table("Product")
+            .insert(blob)
+            .execute()
+        )
+        app = res.data[0]
+        return{"success":true}
+
+    except APIError as e:
+        error = f"${e.message}\n ${e.details}\n ${e.hint}"
+        response = (
+                supabase.table("Dashboard")
+                .update({"error": error})
+                .eq("id", _id)
+                .execute()
+            )
+        return{"message": "Failed", "success":false}
+    
+async def deleteProduct(_id):
+    try:
+        res = (
+            supabase.table("Product")
+            .delete()
+            .eq("id":_id)
+            .execute()
+        )
+        app = response.data[0]
+
+    except APIError as e:
+        error = f"${e.message}\n ${e.details}\n ${e.hint}"
+        response = (
+                supabase.table("Dashboard")
+                .update({"error": error})
+                .eq("id", _id)
+                .execute()
+            )
+
+async def getProducts():
+    try:
+        res = (
+            supabase.table("Product")
+            .select("productName", "imgUrl", "id")
+            .execute()
+        )
+        app = response.data[0]
+        return{"data": app, "success":true}
+
+    except APIError as e:
+        error = f"${e.message}\n ${e.details}\n ${e.hint}"
+        response = (
+                supabase.table("Dashboard")
+                .update({"error": error})
+                .eq("id", _id)
+                .execute()
+            )
+        return{"message": "Failed", "success":false}
+
+async def getProduct(_id):
+    try:
+        res = (
+            supabase.table("Product")
+            .select("*")
+            .eq("id":_id)
+            .execute()
+        )
+        app = response.data[0]
+        return{"data": app , "success":true}
+
+    except APIError as e:
+        error = f"${e.message}\n ${e.details}\n ${e.hint}"
+        response = (
+                supabase.table("Dashboard")
+                .update({"error": error})
+                .eq("id", _id)
+                .execute()
+            )
+        return{"message": "Failed", "success":false}

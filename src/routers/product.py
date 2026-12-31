@@ -1,0 +1,54 @@
+from fastapi import APIRouter, HTTPException, UploadFile, File
+from services.ToB2 import ToB2
+from models.productModel import *
+from pydantic import BaseModel
+
+class Product(BaseModel):
+    productName:str,
+    desc:str,
+    auth:str,
+    imgUrl:str,
+
+router = APIRouter(
+    prefix="/peyro",
+    tags=["asset"],
+)
+
+@router.get("/admin/uploadtosb")
+async def uploadProductImg(file:UploadFile=File(...)):
+    pass
+
+
+@router.get("/products")
+async def getAll():
+    res = await getProducts()
+    return res
+
+@router.get("/product/{product_id}")
+async def getOne(product_id:str):
+    if not product_id:
+        return{"message": "Feild not nullable", "success":false}
+    res = getProduct(product_id)
+    return res
+
+@router.post("/admin/product")
+async def addProduct(payload:Product):
+    if payload.auth != AUTH:
+        return{"message": "Auth failed", "success":false}
+    blob = {
+        "productName": payload.productName,
+        "desc": payload.desc,
+        "imgUrl": payload.imgUrl
+    }
+    res = await addProduct(blob)
+    return res
+
+@router.delete("/admin/product/{product_id}/auth/{auth}")
+async def delProduct(product_id, auth):
+    if auth != AUTH:
+        return{"message": "Auth failed", "success":false}
+    if not product_id:
+        return{"message": "Feild not nullable", "success":false}
+    res = await deleteProduct(product_id)
+    return res
+    
