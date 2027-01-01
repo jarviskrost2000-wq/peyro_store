@@ -1,4 +1,4 @@
-from utils.config import supabase, D_ID
+from ..utils.config import supabase, D_ID
 
 async def addAssets(blob):
     try:

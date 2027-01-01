@@ -1,5 +1,5 @@
 import uuid
-from utils.config import supabase, SB_BUCKET
+from ..utils.config import supabase, SB_BUCKET
 
 async def uploadImg(filebytes, ext, filetype):
     if not filebytes or not ext or not filetype:

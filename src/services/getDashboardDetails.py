@@ -1,4 +1,4 @@
-from models.dashboardModel import getDashboardData
+from ..models.dashboardModel import getDashboardData
 
 async def getDetails():
     data = await getDashboardData()

@@ -1,4 +1,4 @@
-from utils.config import D_ID, supabase
+from ..utils.config import D_ID, supabase
 
 #manually run add code
 #patch update

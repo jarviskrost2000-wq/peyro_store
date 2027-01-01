@@ -1,4 +1,4 @@
-from models.assetsModel import addAsset
+from ..models.assetsModel import addAsset
 
 async def addAssetService(downloadUrl, version, productId, desc, key):
     if not downloadUrl or not version or not productId or not desc or not key:

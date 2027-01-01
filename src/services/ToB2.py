@@ -3,7 +3,7 @@ import boto3
 from botocore.config import Config
 import os
 from dotenv import load_dotenv
-from utils.config import BUCKET, BOTO_URL
+from ..utils.config import BUCKET, BOTO_URL
 
 load_dotenv()
 
