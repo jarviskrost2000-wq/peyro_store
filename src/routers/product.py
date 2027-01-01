@@ -3,7 +3,8 @@ from ..services.ToB2 import ToB2
 from ..services.addProduct import addProductService
 from pydantic import BaseModel
 from ..services.addProductImage import uploadImg
-from ..models.productsModel import *
+#from ..models.productsModel import *
+from ..services.getOneProduct import get1
 
 class Product(BaseModel):
     productName:str
@@ -39,7 +40,7 @@ async def getAll():
 async def getOne(product_id:str):
     if not product_id:
         return{"message": "Feild not nullable", "success":False}
-    res = await getProduct(product_id)
+    res = await get1(product_id)
     return res
 
 @router.post("/admin/product")
