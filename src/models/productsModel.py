@@ -35,7 +35,7 @@ async def deleteProduct(_id):
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", D_ID)
+                .eq("d_id", D_ID)
                 .execute()
             )
 
@@ -46,7 +46,7 @@ async def getProducts():
             .select("productName", "imgUrl", "id")
             .execute()
         )
-        app = response.data[0]
+        app = response.data
         return{"data": app, "success":True}
 
     except APIError as e:
@@ -54,7 +54,7 @@ async def getProducts():
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", D_ID)
+                .eq("d_id", D_ID)
                 .execute()
             )
         return{"message": "Failed", "success":False}
@@ -67,7 +67,7 @@ async def getProduct(_id):
             .eq("id",_id)
             .execute()
         )
-        app = response.data[0]
+        app = response.data
         return{"data": app , "success":True}
 
     except APIError as e:
@@ -75,7 +75,7 @@ async def getProduct(_id):
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", D_ID)
+                .eq("d_id", D_ID)
                 .execute()
             )
         return{"message": "Failed", "success":False}
