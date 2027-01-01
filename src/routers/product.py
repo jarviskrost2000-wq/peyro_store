@@ -55,7 +55,7 @@ async def addProduct(payload:Product, auth:str=Header(None)):
     res = await addProductService(productName=blob.get("productName"), desc=blob.get("desc"), imgUrl=blob.get("imgUrl"))
     return res
 
-@router.delete("/admin/product/{product_id}/auth/{auth}")
+@router.delete("/admin/product/{product_id}")
 async def delProduct(product_id, auth:str=Header(None)):
     if not auth:
         return{"message": "Authorization Failed", "success":False}
