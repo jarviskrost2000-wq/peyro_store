@@ -24,5 +24,5 @@ async def ping():
                 await updateDashboardData(_id, blob, _type="update msg")
             await asyncio.sleep(SLEEP)
 
-if __name__ = "__main__":
+if __name__ == "__main__":
     asyncio.run(ping())
