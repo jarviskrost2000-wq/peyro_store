@@ -1,10 +1,15 @@
 from supabase import create_client, client
+import os
+from dotenv import load_dotenv
 
-BUCKET = ""
-SB_BUCKET = ""
-BOTO_URL = ""
-SUPABASE_PING_URL = ""
-PROJECT_URL = ""
-KEY =
+load_dotenv()
+
+BUCKET = "Peyro_Bucket"
+SB_BUCKET = "Peyro_Bucket"
+BOTO_URL = "https://s3.us-east-005.backblazeb2.com"
+SUPABASE_PING_URL = "https://fpgscgjxsvcebhclsicp.supabase.co/functions/v1/ping"
+PROJECT_URL = "https://fpgscgjxsvcebhclsicp.supabase.co"
+KEY = os.getenv("SB_KEY")#env variable
+SLEEP = 60*60*24*6
 
 supabase:client = create_client(url=PROJECT_URL, key =KEY )
