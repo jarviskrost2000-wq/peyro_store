@@ -13,4 +13,4 @@ KEY = os.getenv("SB_KEY")#env variable
 SLEEP = 60*60*24*6
 D_ID = "1"
 
-supabase:client = create_client(url=PROJECT_URL, key =KEY )
+supabase:client = create_client(supabase_url=PROJECT_URL, supabase_key =KEY )
