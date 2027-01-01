@@ -2,7 +2,7 @@
 # via supabase edge functions i will expose a ping endpoint on my project
 
 import asyncio, httpx, time
-from utils.config import SUPABASE_PING_URL
+from utils.config import SUPABASE_PING_URL, SLEEP
 from models.dashboardModel import updataDashboardData
 
 async def ping():
@@ -19,7 +19,7 @@ async def ping():
                 await updataDashboardData(_id, blob, _type="update ping")
             except Exception as e:
                 blob ={
-                    "msg" = "Failed: ${e}"
+                    "msg":"Failed: ${e}"
                 }
                 await updateDashboardData(_id, blob _type="update msg")
             await asyncio.sleep(SLEEP)

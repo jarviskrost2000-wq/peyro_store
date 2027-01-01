@@ -11,7 +11,7 @@ class ToB2:
     def __init__(self):
         self.s3 = boto3.client(
             "s3",
-            endpoint_url=BOTO_URL#https://s3.us-west-004.backblazeb2.com  # your region
+            endpoint_url=BOTO_URL
             aws_access_key_id=os.getenv("KEY_ID"), #env
             aws_secret_access_key=os.getenv("APPLICATION_KEY"), #env
             config=Config(signature_version="s3v4"),
