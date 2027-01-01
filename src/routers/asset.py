@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, UploadFile, File, Headers
+from fastapi import APIRouter, HTTPException, UploadFile, File, Header
 from services.ToB2 import ToB2
 from models.dashboardModel import updateDashboardData
 from models.addAssets import addAssetService
@@ -24,7 +24,7 @@ router = APIRouter(
 )
 
 @router.post("/admin/uploadtob2")
-async def uploadAPK(payload:Upload, file:UploadFile=File(...), auth:str=Headers(None)):
+async def uploadAPK(payload:Upload, file:UploadFile=File(...), auth:str=Header(None)):
     if not auth:
         return{"message": "Authorization Failed", "success":False}
     if auth != os.getenv("AUTH"):
@@ -44,7 +44,7 @@ async def download_apk(key:str):
 
 
 @router.post("/admin/product/{product_id}/asset")
-async def add_asset(product_id:str, payload:Asset, auth:str=Headers(None)):
+async def add_asset(product_id:str, payload:Asset, auth:str=Header(None)):
     if not auth:
         return{"message": "Authorization Failed", "success":False}
     if auth != os.getenv("AUTH"):
