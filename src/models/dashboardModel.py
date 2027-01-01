@@ -9,23 +9,18 @@ async def updateDashboardData(blob, _type):
                 supabase.table("Dashboard")
                 .update({"pingTime": blob.get("time")})
                 .update({"pingActive": blob.get("isActive")})
-                .eq("id", D_ID)
+                .eq("d_id", D_ID)
                 .execute()
             )
         if _type == "update msg":
             response = (
                 supabase.table("Dashboard")
                 .update({"msg": blob.get("msg")})
-                .eq("id", D_ID)
+                .eq("d_id", D_ID)
                 .execute()
             )
         if _type == "update downloads":
-            response = (
-                supabase.table("Dashboard")
-                .update({"totalDownloads": })
-                .eq("id", D_ID)
-                .execute()
-            )
+            result = supabase.rpc("increment_total_downloads").execute()
 
     except APIError as e:
         error = f"${e.message}\n ${e.details}\n ${e.hint}"
