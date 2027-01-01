@@ -2,6 +2,11 @@ from fastapi.responses import JSONResponse
 from fastapi import APIRouter, HTTPException, Header
 from ..services.getDashboardDetails import getDetails
 
+router = APIRouter(
+    prefix="/peyro",
+    tags=["dashboard"],
+)
+
 @router.get("/admin/dashboard")
 async def getDashboard(auth:str=Header(None)):
     if not auth:

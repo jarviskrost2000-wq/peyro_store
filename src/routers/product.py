@@ -11,7 +11,7 @@ class Product(BaseModel):
 
 router = APIRouter(
     prefix="/peyro",
-    tags=["asset"],
+    tags=["product"],
 )
 
 @router.post("/admin/uploadtosb")
