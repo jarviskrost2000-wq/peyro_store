@@ -2,8 +2,8 @@
 # via supabase edge functions i will expose a ping endpoint on my project
 
 import asyncio, httpx, time
-from utils.config import SUPABASE_PING_URL, SLEEP
-from models.dashboardModel import updataDashboardData
+from ..utils.config import SUPABASE_PING_URL, SLEEP
+from ..models.dashboardModel import updataDashboardData
 
 async def ping():
     async with httpx.AsyncClient() as client:

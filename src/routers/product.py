@@ -1,8 +1,8 @@
 from fastapi import APIRouter, HTTPException, UploadFile, File, Header
-from services.ToB2 import ToB2
-from models.productModel import *
+from ..services.ToB2 import ToB2
+from ..models.productModel import *
 from pydantic import BaseModel
-from services.addProductImage import uploadImg
+from ..services.addProductImage import uploadImg
 
 class Product(BaseModel):
     productName:str

@@ -1,4 +1,4 @@
-from models.productsModel import deleteProduct
+from ..models.productsModel import deleteProduct
 
 async def deleteProductService(_id):
     if not id:

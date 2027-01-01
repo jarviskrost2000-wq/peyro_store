@@ -1,4 +1,4 @@
-from models.productsModel import addProduct
+from ..models.productsModel import addProduct
 
 async def addProductService(imgUrl, fileId, desc, productName):
     if not imgUrl or not desc or not key or not productName:

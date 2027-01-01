@@ -1,11 +1,11 @@
 from fastapi import APIRouter, HTTPException, UploadFile, File, Header
-from services.ToB2 import ToB2
-from models.dashboardModel import updateDashboardData
-from models.addAssets import addAssetService
+from ..services.ToB2 import ToB2
+from ..models.dashboardModel import updateDashboardData
+from ..models.addAssets import addAssetService
 from pydantic import BaseModel
 import asyncio, os
 from dotenv import load_dotenv
-import utils.config.D_ID
+import ..utils.config.D_ID
 
 load_dotenv()
 
