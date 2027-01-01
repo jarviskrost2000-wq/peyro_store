@@ -1,4 +1,4 @@
-from utils.config import supabase
+from utils.config import supabase, D_ID
 
 async def addAssets(blob):
     try:
@@ -8,7 +8,7 @@ async def addAssets(blob):
             .execute()
         )
         app = res.data[0]
-        return{"success":true}
+        return{"success":True}
 
     except APIError as e:
         error = f"${e.message}\n ${e.details}\n ${e.hint}"
@@ -18,7 +18,7 @@ async def addAssets(blob):
                 .eq("id", _id)
                 .execute()
             )
-        return{"message": "Failed", "success":false}
+        return{"message": "Failed", "success":False}
 
 async def getLatestAssets(product_id):
     try:
@@ -31,14 +31,14 @@ async def getLatestAssets(product_id):
             .execute()
         )
         app = res.data[0]
-        return{"success":true, "data":app}
+        return{"success":True, "data":app}
 
     except APIError as e:
         error = f"${e.message}\n ${e.details}\n ${e.hint}"
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", _id)
+                .eq("id", D_ID)
                 .execute()
             )
-        return{"message": "Failed", "success":false}
+        return{"message": "Failed", "success":False}

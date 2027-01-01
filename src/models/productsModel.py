@@ -1,4 +1,4 @@
-from utils.config import supabase
+from utils.config import supabase, D_ID
 
 async def addProduct(blob):
     try:
@@ -8,34 +8,34 @@ async def addProduct(blob):
             .execute()
         )
         app = res.data[0]
-        return{"success":true}
+        return{"success":True}
 
     except APIError as e:
         error = f"${e.message}\n ${e.details}\n ${e.hint}"
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", _id)
+                .eq("id", D_ID)
                 .execute()
             )
-        return{"message": "Failed", "success":false}
+        return{"message": "Failed", "success":False}
     
 async def deleteProduct(_id):
     try:
         res = (
             supabase.table("Product")
             .delete()
-            .eq("id":_id)
+            .eq("id",_id)
             .execute()
         )
-        app = response.data[0]
+        #app = response.data[0]
 
     except APIError as e:
         error = f"${e.message}\n ${e.details}\n ${e.hint}"
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", _id)
+                .eq("id", D_ID)
                 .execute()
             )
 
@@ -47,35 +47,35 @@ async def getProducts():
             .execute()
         )
         app = response.data[0]
-        return{"data": app, "success":true}
+        return{"data": app, "success":True}
 
     except APIError as e:
         error = f"${e.message}\n ${e.details}\n ${e.hint}"
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", _id)
+                .eq("id", D_ID)
                 .execute()
             )
-        return{"message": "Failed", "success":false}
+        return{"message": "Failed", "success":False}
 
 async def getProduct(_id):
     try:
         res = (
             supabase.table("Product")
             .select("*")
-            .eq("id":_id)
+            .eq("id",_id)
             .execute()
         )
         app = response.data[0]
-        return{"data": app , "success":true}
+        return{"data": app , "success":True}
 
     except APIError as e:
         error = f"${e.message}\n ${e.details}\n ${e.hint}"
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", _id)
+                .eq("id", D_ID)
                 .execute()
             )
-        return{"message": "Failed", "success":false}
+        return{"message": "Failed", "success":False}
