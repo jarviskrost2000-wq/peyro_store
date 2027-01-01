@@ -8,7 +8,7 @@ async def addProduct(blob):
             .execute()
         )
         app = res.data[0]
-        return{"success":true}
+        return{"success":True}
 
     except APIError as e:
         error = f"${e.message}\n ${e.details}\n ${e.hint}"
@@ -18,17 +18,17 @@ async def addProduct(blob):
                 .eq("id", D_ID)
                 .execute()
             )
-        return{"message": "Failed", "success":false}
+        return{"message": "Failed", "success":False}
     
 async def deleteProduct(_id):
     try:
         res = (
             supabase.table("Product")
             .delete()
-            .eq("id":_id)
+            .eq("id",_id)
             .execute()
         )
-        app = response.data[0]
+        #app = response.data[0]
 
     except APIError as e:
         error = f"${e.message}\n ${e.details}\n ${e.hint}"
@@ -47,7 +47,7 @@ async def getProducts():
             .execute()
         )
         app = response.data[0]
-        return{"data": app, "success":true}
+        return{"data": app, "success":True}
 
     except APIError as e:
         error = f"${e.message}\n ${e.details}\n ${e.hint}"
@@ -57,18 +57,18 @@ async def getProducts():
                 .eq("id", D_ID)
                 .execute()
             )
-        return{"message": "Failed", "success":false}
+        return{"message": "Failed", "success":False}
 
 async def getProduct(_id):
     try:
         res = (
             supabase.table("Product")
             .select("*")
-            .eq("id":_id)
+            .eq("id",_id)
             .execute()
         )
         app = response.data[0]
-        return{"data": app , "success":true}
+        return{"data": app , "success":True}
 
     except APIError as e:
         error = f"${e.message}\n ${e.details}\n ${e.hint}"
@@ -78,4 +78,4 @@ async def getProduct(_id):
                 .eq("id", D_ID)
                 .execute()
             )
-        return{"message": "Failed", "success":false}
+        return{"message": "Failed", "success":False}

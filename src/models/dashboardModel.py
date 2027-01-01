@@ -1,4 +1,4 @@
-from utils.config import D_ID
+from utils.config import D_ID, supabase
 
 #manually run add code
 #patch update
@@ -30,7 +30,7 @@ async def updateDashboardData(blob, _type):
                 .eq("id", D_ID)
                 .execute()
             )
-        return{"message": "Failed", "success":false}
+        return{"message": "Failed", "success":False}
 
 async def getDashboardData():
     try:
@@ -41,7 +41,7 @@ async def getDashboardData():
             .execute()
         )
         app = response.data[0]
-        return{"data": app, "success":true}
+        return{"data": app, "success":True}
     except APIError as e:
         error = f"${e.message}\n ${e.details}\n ${e.hint}"
         response = (
@@ -50,4 +50,4 @@ async def getDashboardData():
                 .eq("id", D_ID)
                 .execute()
             )
-        return{"message": "Failed", "success":false}
+        return{"message": "Failed", "success":False}

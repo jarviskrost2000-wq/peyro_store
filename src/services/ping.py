@@ -13,7 +13,7 @@ async def ping():
                 res.raise_for_status()
                 data = res.json()
                 blob = {
-                    "isActive": data.get("isActive")
+                    "isActive": data.get("isActive"),
                     "time": time.time()
                 }
                 await updataDashboardData(_id, blob, _type="update ping")

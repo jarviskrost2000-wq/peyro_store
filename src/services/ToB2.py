@@ -8,7 +8,7 @@ from utils.config import BUCKET, BOTO_URL
 load_dotenv()
 
 class ToB2:
-    __init__(self):
+    def __init__(self):
         self.s3 = boto3.client(
             "s3",
             endpoint_url=BOTO_URL#https://s3.us-west-004.backblazeb2.com  # your region

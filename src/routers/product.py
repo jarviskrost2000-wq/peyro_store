@@ -5,9 +5,9 @@ from pydantic import BaseModel
 from services.addProductImage import uploadImg
 
 class Product(BaseModel):
-    productName:str,
-    desc:str,
-    imgUrl:str,
+    productName:str
+    desc:str
+    imgUrl:str
 
 router = APIRouter(
     prefix="/peyro",
@@ -17,11 +17,11 @@ router = APIRouter(
 @router.post("/admin/uploadtosb")
 async def uploadProductImg(file:UploadFile=File(...), auth:str=Headers(None)):
     if not auth:
-        return{"message": "Authorization Failed", "success":false}
+        return{"message": "Authorization Failed", "success":False}
     if auth != os.getenv("AUTH"):
-        return{"message": "Authorization Failed", "success":false}
+        return{"message": "Authorization Failed", "success":False}
     if not file:
-        return{"message": "Feild not nullable", "success":false}
+        return{"message": "Feild not nullable", "success":False}
     filebytes = await file.read()
     filetype = file.content_type
     ext = file.filename.rsplit(".", 1)[-1]
@@ -37,16 +37,16 @@ async def getAll():
 @router.get("/product/{product_id}")
 async def getOne(product_id:str):
     if not product_id:
-        return{"message": "Feild not nullable", "success":false}
+        return{"message": "Feild not nullable", "success":False}
     res = getProduct(product_id)
     return res
 
 @router.post("/admin/product")
 async def addProduct(payload:Product, auth:str=Headers(None)):
     if not auth:
-        return{"message": "Authorization Failed", "success":false}
+        return{"message": "Authorization Failed", "success":False}
     if auth != os.getenv("AUTH"):
-        return{"message": "Authorization Failed", "success":false}
+        return{"message": "Authorization Failed", "success":False}
     blob = {
         "productName": payload.productName,
         "desc": payload.desc,
@@ -56,11 +56,13 @@ async def addProduct(payload:Product, auth:str=Headers(None)):
     return res
 
 @router.delete("/admin/product/{product_id}/auth/{auth}")
-async def delProduct(product_id, auth):
-    if auth != AUTH:
-        return{"message": "Auth failed", "success":false}
+async def delProduct(product_id, auth:str=Headers(None)):
+    if not auth:
+        return{"message": "Authorization Failed", "success":False}
+    if auth != os.getenv("AUTH"):
+        return{"message": "Authorization Failed", "success":False}
     if not product_id:
-        return{"message": "Feild not nullable", "success":false}
+        return{"message": "Feild not nullable", "success":False}
     res = await deleteProduct(product_id)
     return res
     
