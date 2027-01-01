@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException, UploadFile, File
 from services.ToB2 import ToB2
 from models.productModel import *
 from pydantic import BaseModel
+from services.addProductImage import uploadImg
 
 class Product(BaseModel):
     productName:str,
@@ -14,9 +15,15 @@ router = APIRouter(
     tags=["asset"],
 )
 
-@router.get("/admin/uploadtosb")
+@router.post("/admin/uploadtosb")
 async def uploadProductImg(file:UploadFile=File(...)):
-    pass
+    if not file:
+        return{"message": "Feild not nullable", "success":false}
+    filebytes = await file.read()
+    filetype = file.content_type
+    ext = file.filename.rsplit(".", 1)[-1]
+    res = await uploadImg(filebytes, ext, filetype)
+    return res
 
 
 @router.get("/products")

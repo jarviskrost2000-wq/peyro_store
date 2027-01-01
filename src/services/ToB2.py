@@ -2,14 +2,6 @@ import asyncio
 import boto3
 from utils.config import BUCKET, BOTO_URL
 
-#async def main():
-    #key = await asyncio.to_thread(upload_file)
-
-  #  await asyncio.to_thread(download_file, key)
-  #  print("Downloaded")
-
-#asyncio.run(main())
-
 
 class ToB2:
     __init__():

@@ -1,8 +1,9 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, UploadFile, File
 from services.ToB2 import ToB2
 from models.dashboardModel import updateDashboardData
 from models.addAssets import addAssetService
 from pydantic import BaseModel
+import asyncio
 
 class Asset(BaseModel):
     downloadUrl:str,
@@ -11,15 +12,19 @@ class Asset(BaseModel):
     desc:str,
     auth:str
 
+class Upload(BaseModel):
+    key:str
+
 router = APIRouter(
     prefix="/peyro",
     tags=["asset"],
 )
 
-@router.get("/admin/uploadtob2")
-async def uploadAPK():
-    pass
-
+@router.post("/admin/uploadtob2")
+async def uploadAPK(file:UploadFile=File(...), payload:Upload):
+    b2 = ToB2()
+    b2.upload_file(key=payload.key,file=file)
+    await asyncio.to_thread(upload_file)
 
 @router.get("/product/download/{key}")
 async def download_apk(key:str):
