@@ -5,7 +5,7 @@ from ..models.addAssets import addAssetService
 from pydantic import BaseModel
 import asyncio, os
 from dotenv import load_dotenv
-import ..utils.config.D_ID
+import ..utils.config import D_ID
 
 load_dotenv()
 
