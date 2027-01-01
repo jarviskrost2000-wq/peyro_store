@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from routers import asset, product, dashboard
+from .routers import asset, product, dashboard
 
 app = FastAPI()
 
