@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, UploadFile, File, Header
 from ..services.ToB2 import ToB2
-from ..models.productModel import *
+from ..services.addProduct import addProductService
 from pydantic import BaseModel
 from ..services.addProductImage import uploadImg
 
@@ -52,7 +52,7 @@ async def addProduct(payload:Product, auth:str=Header(None)):
         "desc": payload.desc,
         "imgUrl": payload.imgUrl
     }
-    res = await addProduct(blob)
+    res = await addProductService(productName=blob.get("productName"), desc=blob.get("desc"), imgUrl=blob.get("imgUrl"))
     return res
 
 @router.delete("/admin/product/{product_id}/auth/{auth}")
