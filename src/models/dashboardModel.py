@@ -37,7 +37,7 @@ async def getDashboardData():
         response = (
             supabase.table("Dashboard")
             .select("*")
-            .eq("id", D_ID)
+            .eq("d_id", D_ID)
             .execute()
         )
         app = response.data[0]

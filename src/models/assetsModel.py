@@ -15,7 +15,7 @@ async def addAssets(blob):
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", _id)
+                .eq("d_id", D_ID)
                 .execute()
             )
         return{"message": "Failed", "success":False}
@@ -26,11 +26,11 @@ async def getLatestAssets(product_id):
             supabase.table("Asset")
             .select("key")
             .eq("productId", product_id)
-            .order("created_at", desc=true)
+            .order("created_at", desc=True)
             .limit(1)
             .execute()
         )
-        app = res.data[0]
+        app = res.data
         return{"success":True, "data":app}
 
     except APIError as e:
@@ -38,7 +38,7 @@ async def getLatestAssets(product_id):
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", D_ID)
+                .eq("d_id", D_ID)
                 .execute()
             )
         return{"message": "Failed", "success":False}
