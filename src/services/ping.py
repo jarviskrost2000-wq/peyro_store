@@ -21,7 +21,7 @@ async def ping():
                 blob ={
                     "msg":"Failed: ${e}"
                 }
-                await updateDashboardData(_id, blob _type="update msg")
+                await updateDashboardData(_id, blob, _type="update msg")
             await asyncio.sleep(SLEEP)
 
 if __name__ = "__main__":
