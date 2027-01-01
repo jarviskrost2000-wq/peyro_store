@@ -1,4 +1,4 @@
-from utils.config import supabase
+from utils.config import supabase, D_ID
 
 async def addProduct(blob):
     try:
@@ -15,7 +15,7 @@ async def addProduct(blob):
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", _id)
+                .eq("id", D_ID)
                 .execute()
             )
         return{"message": "Failed", "success":false}
@@ -35,7 +35,7 @@ async def deleteProduct(_id):
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", _id)
+                .eq("id", D_ID)
                 .execute()
             )
 
@@ -54,7 +54,7 @@ async def getProducts():
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", _id)
+                .eq("id", D_ID)
                 .execute()
             )
         return{"message": "Failed", "success":false}
@@ -75,7 +75,7 @@ async def getProduct(_id):
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", _id)
+                .eq("id", D_ID)
                 .execute()
             )
         return{"message": "Failed", "success":false}
