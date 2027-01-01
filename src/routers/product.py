@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, UploadFile, File
+from fastapi import APIRouter, HTTPException, UploadFile, File, Header
 from services.ToB2 import ToB2
 from models.productModel import *
 from pydantic import BaseModel
@@ -15,7 +15,7 @@ router = APIRouter(
 )
 
 @router.post("/admin/uploadtosb")
-async def uploadProductImg(file:UploadFile=File(...), auth:str=Headers(None)):
+async def uploadProductImg(file:UploadFile=File(...), auth:str=Header(None)):
     if not auth:
         return{"message": "Authorization Failed", "success":False}
     if auth != os.getenv("AUTH"):
@@ -42,7 +42,7 @@ async def getOne(product_id:str):
     return res
 
 @router.post("/admin/product")
-async def addProduct(payload:Product, auth:str=Headers(None)):
+async def addProduct(payload:Product, auth:str=Header(None)):
     if not auth:
         return{"message": "Authorization Failed", "success":False}
     if auth != os.getenv("AUTH"):
@@ -56,7 +56,7 @@ async def addProduct(payload:Product, auth:str=Headers(None)):
     return res
 
 @router.delete("/admin/product/{product_id}/auth/{auth}")
-async def delProduct(product_id, auth:str=Headers(None)):
+async def delProduct(product_id, auth:str=Header(None)):
     if not auth:
         return{"message": "Authorization Failed", "success":False}
     if auth != os.getenv("AUTH"):

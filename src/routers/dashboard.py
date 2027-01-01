@@ -1,9 +1,9 @@
 from fastapi.responses import JSONResponse
-from fastapi import APIRouter, HTTPException, Headers
+from fastapi import APIRouter, HTTPException, Header
 from services.getDashboardDetails import getDetails
 
 @router.get("/admin/dashboard")
-async def getDashboard(auth:str=Headers(None)):
+async def getDashboard(auth:str=Header(None)):
     if not auth:
         return{"message": "Authorization Failed", "success":False}
     if auth != os.getenv("AUTH"):
