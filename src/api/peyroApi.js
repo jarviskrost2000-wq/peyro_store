@@ -1,0 +1,35 @@
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+
+export async function checkApiHealth() {
+  const res = await fetch(`${API_BASE}/`);
+  if (!res.ok) throw new Error("Unable to reach Peyro API");
+  return res.json();
+}
+
+export async function fetchProducts() {
+  const res = await fetch(`${API_BASE}/peyro/products`);
+  if (!res.ok) throw new Error("Failed to load payroll products");
+  const json = await res.json();
+  if (json.success === false) {
+    throw new Error(json.message || "Failed to load payroll products");
+  }
+  return Array.isArray(json.data) ? json.data : json.data ? [json.data] : [];
+}
+
+export async function fetchProductDetail(productId) {
+  const res = await fetch(`${API_BASE}/peyro/product/${encodeURIComponent(productId)}`);
+  if (!res.ok) throw new Error("Failed to load product details");
+  const json = await res.json();
+  if (json.success === false) {
+    throw new Error(json.message || "Failed to load product details");
+  }
+  return json.data;
+}
+
+export async function getAssetDownloadUrl(assetKey) {
+  const res = await fetch(
+    `${API_BASE}/peyro/product/download/${encodeURIComponent(assetKey)}`
+  );
+  if (!res.ok) throw new Error("Failed to generate download link");
+  return res.json();
+}
