@@ -17,13 +17,30 @@ export async function fetchProducts() {
 }
 
 export async function fetchProductDetail(productId) {
-  const res = await fetch(`${API_BASE}/peyro/product/${encodeURIComponent(productId)}`);
+  const res = await fetch(
+    `${API_BASE}/peyro/product/${encodeURIComponent(productId)}`
+  );
   if (!res.ok) throw new Error("Failed to load product details");
   const json = await res.json();
   if (json.success === false) {
     throw new Error(json.message || "Failed to load product details");
   }
-  return json.data;
+
+  const rawRow = Array.isArray(json.data) ? json.data[0] : json.data;
+  const latestRow = Array.isArray(json.latestAsset)
+    ? json.latestAsset[0]
+    : json.latestAsset;
+
+  const key =
+    json.key ||
+    rawRow?.key ||
+    latestRow?.key ||
+    null;
+
+  return {
+    ...(rawRow || {}),
+    key,
+  };
 }
 
 export async function getAssetDownloadUrl(assetKey) {
@@ -33,3 +50,4 @@ export async function getAssetDownloadUrl(assetKey) {
   if (!res.ok) throw new Error("Failed to generate download link");
   return res.json();
 }
+

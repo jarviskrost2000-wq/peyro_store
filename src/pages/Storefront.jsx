@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import {
   fetchProducts,
   fetchProductDetail,
-  getAssetDownloadUrl
+  getAssetDownloadUrl,
 } from "../api/peyroApi";
 import ProductCard from "../components/ProductCard";
 import ProductDetailModal from "../components/ProductDetailModal";
@@ -42,7 +42,13 @@ export default function Storefront() {
     setDetailLoading(true);
     try {
       const detail = await fetchProductDetail(product.id);
-      if (detail) setSelectedProduct({ ...product, ...detail });
+      if (detail) {
+        setSelectedProduct((prev) => ({
+          ...(prev || {}),
+          ...detail,
+          key: detail.key ?? prev?.key ?? null,
+        }));
+      }
     } catch (err) {
       setDetailError(err.message);
     } finally {
@@ -51,7 +57,9 @@ export default function Storefront() {
   }
 
   async function handleDownload(key) {
+    if (!key) return;
     setError("");
+    setDetailError("");
     setDownloadingKey(key);
     try {
       const result = await getAssetDownloadUrl(key);
@@ -62,9 +70,11 @@ export default function Storefront() {
       if (!url) {
         throw new Error("Download link was empty");
       }
-      window.open(url, "_blank", "noopener,noreferrer");
+      // Trigger direct browser download/redirect without an extra click
+      window.location.assign(url);
     } catch (err) {
       setError(err.message);
+      setDetailError(err.message);
     } finally {
       setDownloadingKey(null);
     }
@@ -73,9 +83,10 @@ export default function Storefront() {
   return (
     <main className="container">
       <section className="hero">
-        <h1>PEYRO</h1>
+        <h1>Payroll Tools & Releases</h1>
         <p>
-          We build innovative, reliable, and practical software designed to solve real-world problems. Explore our collection of applications, tools, and digital solutions built to make technology work better for you.
+          Browse Peyro payroll products and download versioned releases stored
+          securely on Backblaze B2.
         </p>
       </section>
 

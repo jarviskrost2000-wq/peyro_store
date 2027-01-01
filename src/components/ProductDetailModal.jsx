@@ -4,13 +4,11 @@ export default function ProductDetailModal({
   error,
   onClose,
   onDownload,
-  downloadingKey
+  downloadingKey,
 }) {
   if (!product && !loading) return null;
 
-  const assetKey = product?.latestAsset?.key || product?.key || null;
-  const version = product?.latestAsset?.version || product?.version || null;
-  const releaseDesc = product?.latestAsset?.desc || null;
+  const assetKey = product?.key || null;
   const isDownloading = Boolean(assetKey && downloadingKey === assetKey);
 
   return (
@@ -41,19 +39,13 @@ export default function ProductDetailModal({
               />
             )}
 
-            {version && (
-              <span className="version-pill" style={{ display: "inline-block", marginBottom: "12px" }}>
-                Version {version}
-              </span>
-            )}
-
             <p className="card-desc">
               {product.desc || "No description provided for this product."}
             </p>
 
-            {releaseDesc && (
+            {assetKey && (
               <p className="card-desc" style={{ marginTop: "10px" }}>
-                <strong>Release notes:</strong> {releaseDesc}
+                <strong>Asset key:</strong> {assetKey}
               </p>
             )}
 
@@ -61,16 +53,18 @@ export default function ProductDetailModal({
               <button type="button" className="btn-secondary" onClick={onClose}>
                 Close
               </button>
-              {assetKey && (
-                <button
-                  type="button"
-                  className="btn-primary"
-                  onClick={() => onDownload(assetKey)}
-                  disabled={isDownloading}
-                >
-                  {isDownloading ? "Preparing..." : "Download Release"}
-                </button>
-              )}
+              <button
+                type="button"
+                className="btn-primary"
+                disabled={!assetKey || isDownloading}
+                onClick={() => onDownload(assetKey)}
+              >
+                {isDownloading
+                  ? "Starting download..."
+                  : assetKey
+                  ? "Download Release"
+                  : "No Release Available"}
+              </button>
             </div>
           </>
         )}
