@@ -3,3 +3,6 @@ pydantic
 fastapi
 httpx
 supabase
+uvicorn[standard]
+python-dotenv
+python-multipart
