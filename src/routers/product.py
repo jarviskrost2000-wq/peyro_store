@@ -7,7 +7,6 @@ from services.addProductImage import uploadImg
 class Product(BaseModel):
     productName:str,
     desc:str,
-    auth:str,
     imgUrl:str,
 
 router = APIRouter(
@@ -16,7 +15,11 @@ router = APIRouter(
 )
 
 @router.post("/admin/uploadtosb")
-async def uploadProductImg(file:UploadFile=File(...)):
+async def uploadProductImg(file:UploadFile=File(...), auth:str=Headers(None)):
+    if not auth:
+        return{"message": "Authorization Failed", "success":false}
+    if auth != os.getenv("AUTH"):
+        return{"message": "Authorization Failed", "success":false}
     if not file:
         return{"message": "Feild not nullable", "success":false}
     filebytes = await file.read()
@@ -39,9 +42,11 @@ async def getOne(product_id:str):
     return res
 
 @router.post("/admin/product")
-async def addProduct(payload:Product):
-    if payload.auth != AUTH:
-        return{"message": "Auth failed", "success":false}
+async def addProduct(payload:Product, auth:str=Headers(None)):
+    if not auth:
+        return{"message": "Authorization Failed", "success":false}
+    if auth != os.getenv("AUTH"):
+        return{"message": "Authorization Failed", "success":false}
     blob = {
         "productName": payload.productName,
         "desc": payload.desc,

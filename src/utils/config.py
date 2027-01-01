@@ -11,5 +11,6 @@ SUPABASE_PING_URL = "https://fpgscgjxsvcebhclsicp.supabase.co/functions/v1/ping"
 PROJECT_URL = "https://fpgscgjxsvcebhclsicp.supabase.co"
 KEY = os.getenv("SB_KEY")#env variable
 SLEEP = 60*60*24*6
+D_ID = "a1e8805b-0eca-49a5-afc2-1f80e10d849c"
 
 supabase:client = create_client(url=PROJECT_URL, key =KEY )
