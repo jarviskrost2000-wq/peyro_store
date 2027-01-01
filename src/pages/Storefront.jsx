@@ -73,10 +73,9 @@ export default function Storefront() {
   return (
     <main className="container">
       <section className="hero">
-        <h1>Payroll Tools & Releases</h1>
+        <h1>PEYRO</h1>
         <p>
-          Browse Peyro payroll products and download versioned releases stored
-          securely on Backblaze B2.
+          We build innovative, reliable, and practical software designed to solve real-world problems. Explore our collection of applications, tools, and digital solutions built to make technology work better for you.
         </p>
       </section>
 
