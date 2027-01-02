@@ -70,7 +70,7 @@ async def getProduct(_id):
             .eq("id",_id)
             .execute()
         )
-        app = response.data
+        app = res.data
         return{"data": app , "success":True}
 
     except APIError as e:
