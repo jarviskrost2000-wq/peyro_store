@@ -36,7 +36,7 @@ async def download_apk(key:str):
         return{"message": "Feild not nullable", "success":False}
     b2 = ToB2()
     url = await b2.get_download_url(key)
-    await updateDasboardData(D_ID, _type="update downloads")
+    await updateDashboardData(D_ID, _type="update downloads")
     return url
 
 
