@@ -83,9 +83,9 @@ export default function Storefront() {
   return (
     <main className="container">
       <section className="hero">
-        <h1>Peyro Tools & Releases</h1>
+        <h1>PEYRO</h1>
         <p>
-          Browse Peyro product
+          We build innovative, reliable, and practical software designed to solve real-world problems. Explore our collection of applications, tools, and digital solutions built to make technology work better for you.
         </p>
       </section>
 
