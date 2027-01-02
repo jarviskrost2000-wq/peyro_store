@@ -5,6 +5,7 @@ from pydantic import BaseModel
 from ..services.addProductImage import uploadImg
 #from ..models.productsModel import *
 from ..services.getOneProduct import get1
+import os
 
 class Product(BaseModel):
     productName:str

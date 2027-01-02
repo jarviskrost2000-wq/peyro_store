@@ -30,8 +30,8 @@ async def uploadAPK(payload:Upload, file:UploadFile=File(...), auth:str=Header(N
     if auth != os.getenv("AUTH"):
         return{"message": "Authorization Failed", "success":False}
     b2 = ToB2()
-    b2.upload_file(key=payload.key,file=file)
-    await asyncio.to_thread(upload_file)
+    await asyncio.to_thread(b2.upload_file, key=payload.key, file=file.file)
+    return{"message": "Successful", "success":True, "key":payload.key}
 
 @router.get("/product/download/{key}")
 async def download_apk(key:str):
