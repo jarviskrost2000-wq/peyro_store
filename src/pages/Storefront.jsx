@@ -83,10 +83,9 @@ export default function Storefront() {
   return (
     <main className="container">
       <section className="hero">
-        <h1>Payroll Tools & Releases</h1>
+        <h1>Peyro Tools & Releases</h1>
         <p>
-          Browse Peyro payroll products and download versioned releases stored
-          securely on Backblaze B2.
+          Browse Peyro product
         </p>
       </section>
 
@@ -95,7 +94,7 @@ export default function Storefront() {
       {loading ? (
         <div className="empty-state">Loading products...</div>
       ) : products.length === 0 ? (
-        <div className="empty-state">No payroll products available yet.</div>
+        <div className="empty-state">No peyro products available yet.</div>
       ) : (
         <section className="grid">
           {products.map((product, idx) => (
