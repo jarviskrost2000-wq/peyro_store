@@ -1,4 +1,5 @@
 from ..utils.config import D_ID, supabase
+from postgrest.exceptions import APIError
 
 #manually run add code
 #patch update
@@ -7,8 +8,7 @@ async def updateDashboardData(blob, _type):
         if _type == "update ping":
             response = (
                 supabase.table("Dashboard")
-                .update({"pingTime": blob.get("time")})
-                .update({"pingActive": blob.get("isActive")})
+                .update({"pingTime": blob.get("time"), "pingActive": blob.get("isActive")})
                 .eq("d_id", D_ID)
                 .execute()
             )
@@ -27,7 +27,7 @@ async def updateDashboardData(blob, _type):
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", D_ID)
+                .eq("d_id", D_ID)
                 .execute()
             )
         return{"message": "Failed", "success":False}
@@ -47,7 +47,7 @@ async def getDashboardData():
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", D_ID)
+                .eq("d_id", D_ID)
                 .execute()
             )
         return{"message": "Failed", "success":False}
