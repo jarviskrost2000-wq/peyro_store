@@ -30,7 +30,7 @@ async def deleteProduct(_id):
             .execute()
         )
         return{"message": "Successful", "success":True}
-        #app = response.data[0]
+        #app = res.data[0]
 
     except APIError as e:
         error = f"${e.message}\n ${e.details}\n ${e.hint}"
@@ -49,7 +49,7 @@ async def getProducts():
             .select("productName", "imgUrl", "id")
             .execute()
         )
-        app = response.data
+        app = res.data
         return{"data": app, "success":True}
 
     except APIError as e:
