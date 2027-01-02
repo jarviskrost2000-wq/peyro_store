@@ -40,7 +40,7 @@ async def getDashboardData():
             .eq("d_id", D_ID)
             .execute()
         )
-        app = response.data[0]
+        app = response.data
         return{"data": app, "success":True}
     except APIError as e:
         error = f"${e.message}\n ${e.details}\n ${e.hint}"
