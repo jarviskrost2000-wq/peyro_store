@@ -5,7 +5,7 @@ from pydantic import BaseModel
 from ..services.addProductImage import uploadImg
 from ..models.productsModel import getProducts
 from ..services.getOneProduct import get1
-from .services.deleteProduct import deleteProductService
+from ..services.deleteProduct import deleteProductService
 import os
 
 class Product(BaseModel):
