@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, UploadFile, File, Header
+from fastapi import APIRouter, HTTPException, UploadFile, File, Header, Form
 from ..services.ToB2 import ToB2
 from ..models.dashboardModel import updateDashboardData
 from ..services.addAssets import addAssetService
@@ -15,25 +15,22 @@ class Asset(BaseModel):
     key:str
     desc:str
 
-class Upload(BaseModel):
-    key:str
-
 router = APIRouter(
     prefix="/peyro",
     tags=["asset"],
 )
 
 @router.post("/admin/uploadtob2")
-async def uploadAPK(payload:Upload, file:UploadFile=File(...), auth:str=Header(None)):
+async def uploadAPK(key:str=Form(...), file:UploadFile=File(...), auth:str=Header(None)):
     if not auth:
         return{"message": "Authorization Failed", "success":False}
     if auth != os.getenv("AUTH"):
         return{"message": "Authorization Failed", "success":False}
     b2 = ToB2()
-    await asyncio.to_thread(b2.upload_file, key=payload.key, file=file.file)
-    return{"message": "Successful", "success":True, "key":payload.key}
+    await asyncio.to_thread(b2.upload_file, key=key, file=file.file)
+    return{"message": "Successful", "success":True, "key":key}
 
-@router.get("/product/download/{key}")
+@router.get("/product/download/{key:path}")
 async def download_apk(key:str):
     if not key:
         return{"message": "Feild not nullable", "success":False}

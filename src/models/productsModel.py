@@ -1,4 +1,5 @@
 from ..utils.config import supabase, D_ID
+from postgrest.exceptions import APIError
 
 async def addProduct(blob):
     try:
@@ -28,6 +29,7 @@ async def deleteProduct(_id):
             .eq("id",_id)
             .execute()
         )
+        return{"message": "Successful", "success":True}
         #app = response.data[0]
 
     except APIError as e:
@@ -38,6 +40,7 @@ async def deleteProduct(_id):
                 .eq("d_id", D_ID)
                 .execute()
             )
+        return{"message": "Failed", "success":False}
 
 async def getProducts():
     try:

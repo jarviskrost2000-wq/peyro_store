@@ -1,4 +1,5 @@
 from ..utils.config import supabase, D_ID
+from postgrest.exceptions import APIError
 
 async def addAssets(blob):
     try:

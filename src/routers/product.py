@@ -3,8 +3,9 @@ from ..services.ToB2 import ToB2
 from ..services.addProduct import addProductService
 from pydantic import BaseModel
 from ..services.addProductImage import uploadImg
-#from ..models.productsModel import *
+from ..models.productsModel import getProducts
 from ..services.getOneProduct import get1
+from .services.deleteProduct import deleteProductService
 import os
 
 class Product(BaseModel):
@@ -66,6 +67,6 @@ async def delProduct(product_id, auth:str=Header(None)):
         return{"message": "Authorization Failed", "success":False}
     if not product_id:
         return{"message": "Feild not nullable", "success":False}
-    res = await deleteProduct(product_id)
+    res = await deleteProductService(product_id)
     return res
     

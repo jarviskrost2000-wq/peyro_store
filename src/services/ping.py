@@ -1,9 +1,10 @@
-# a seperate worker tgat keeps supabase alive
+# a seperate worker that keeps supabase alive
 # via supabase edge functions i will expose a ping endpoint on my project
 
-import asyncio, httpx, time
+import asyncio, httpx
+from datetime import datetime, timezone, timedelta
 from ..utils.config import SUPABASE_PING_URL, SLEEP
-from ..models.dashboardModel import updataDashboardData
+from ..models.dashboardModel import updateDashboardData
 
 async def ping():
     async with httpx.AsyncClient() as client:
@@ -14,14 +15,14 @@ async def ping():
                 data = res.json()
                 blob = {
                     "isActive": data.get("isActive"),
-                    "time": time.time()
+                    "time": datetime.now(timezone(timedelta(hours=1))).replace(tzinfo=None).isoformat()
                 }
-                await updataDashboardData(_id, blob, _type="update ping")
+                await updataDashboardData(blob, _type="update ping")
             except Exception as e:
                 blob ={
                     "msg":"Failed: ${e}"
                 }
-                await updateDashboardData(_id, blob, _type="update msg")
+                await updateDashboardData(blob, _type="update msg")
             await asyncio.sleep(SLEEP)
 
 if __name__ == "__main__":

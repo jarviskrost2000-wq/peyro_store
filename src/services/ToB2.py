@@ -14,7 +14,11 @@ class ToB2:
             endpoint_url=BOTO_URL,
             aws_access_key_id=os.getenv("KEY_ID"), #env
             aws_secret_access_key=os.getenv("APPLICATION_KEY"), #env
-            config=Config(signature_version="s3v4"),
+            config=Config(
+                signature_version="s3v4",
+                request_checksum_calculation="when_required",
+                response_checksum_validation="when_required",
+                )
         )
     
     def upload_file(self, key, file):
