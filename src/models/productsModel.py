@@ -7,15 +7,15 @@ async def addProduct(blob):
             .insert(blob)
             .execute()
         )
-        app = res.data[0]
-        return{"success":True}
+        app = res.data
+        return{"success":True, "data":app}
 
     except APIError as e:
         error = f"${e.message}\n ${e.details}\n ${e.hint}"
         response = (
                 supabase.table("Dashboard")
                 .update({"error": error})
-                .eq("id", D_ID)
+                .eq("d_id", D_ID)
                 .execute()
             )
         return{"message": "Failed", "success":False}
