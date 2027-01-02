@@ -7,8 +7,8 @@ async def addAssets(blob):
             .insert(blob)
             .execute()
         )
-        app = res.data[0]
-        return{"success":True}
+        app = res.data
+        return{"success":True, "data":app}
 
     except APIError as e:
         error = f"${e.message}\n ${e.details}\n ${e.hint}"

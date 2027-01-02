@@ -1,6 +1,7 @@
 from fastapi.responses import JSONResponse
 from fastapi import APIRouter, HTTPException, Header
 from ..services.getDashboardDetails import getDetails
+import os
 
 router = APIRouter(
     prefix="/peyro",
